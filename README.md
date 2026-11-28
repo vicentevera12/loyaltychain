@@ -7,7 +7,7 @@
 | Red | Avalanche Fuji C-Chain (Chain ID `43113`) |
 | Contrato | [`0x852e0C188B725ecb57CdFB8405F06A4C4F079Fc4`](https://testnet.snowtrace.io/address/0x852e0C188B725ecb57CdFB8405F06A4C4F079Fc4) (código verificado) |
 | Despliegue | [transacción en Snowtrace](https://testnet.snowtrace.io/tx/0x6266e214b7014e55abbf443e608e6b92d8623a7ddd3498ea166ae3c7e9bafa6d) |
-| Demo | _pendiente_ |
+| Demo | [loyaltychain-five.vercel.app](https://loyaltychain-five.vercel.app) |
 | Video | _pendiente_ |
 
 ## El problema
@@ -16,7 +16,7 @@ En los programas de puntos tradicionales, los puntos son de la empresa: los "reg
 
 ## La solución
 
-- **Cada comercio emite su propio punto** (por ejemplo, "CAFE") y define sus reglas: cuántos puntos da por compra, sus misiones ("Compra 5 cafés = 50 CAFE") y sus premios ("Café = 100 CAFE").
+- **Cada comercio emite su propio punto** (por ejemplo, Café Beauchef emite "CAFFE") y define sus reglas: cuántos puntos da por compra, sus misiones ("Compra 5 cafés = 50 CAFFE") y sus premios ("Café = 100 CAFFE").
 - **Una vez entregados, los puntos son del cliente.** No vencen, y nadie (ni el comercio ni la plataforma) puede quitárselos.
 - **El cliente decide qué hacer con ellos:** canjearlos por premios en el comercio que los emitió, regalarlos o **venderlos** a otra persona en el mercado del contrato, cobrando en AVAX.
 - **Todo queda registrado** y es verificable por cualquiera en Snowtrace.
