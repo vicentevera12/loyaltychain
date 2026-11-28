@@ -1,0 +1,90 @@
+# LoyaltyChain
+
+**Puntos de fidelización que son tuyos, no de la empresa.** Prototipo en Avalanche Fuji (testnet) para el Chile Team1 Avalanche Hackathon, curso IN3863 Aplicaciones de Blockchain y Criptomonedas.
+
+| | |
+| --- | --- |
+| Red | Avalanche Fuji C-Chain (Chain ID `43113`) |
+| Contrato | _pendiente de despliegue_ |
+| Snowtrace | _pendiente_ |
+| Demo | _pendiente_ |
+| Video | _pendiente_ |
+
+## El problema
+
+En los programas de puntos tradicionales, los puntos son de la empresa: los "regala", y por eso puede hacerlos vencer, cambiar las reglas o quitarlos cuando quiera. El cliente no tiene ningún control ni forma de verificar lo que pasa con ellos.
+
+## La solución
+
+- **Cada comercio emite su propio punto** (por ejemplo, "CAFE") y define sus reglas: cuántos puntos da por compra, sus misiones ("Compra 5 cafés = 50 CAFE") y sus premios ("Café = 100 CAFE").
+- **Una vez entregados, los puntos son del cliente.** No vencen, y nadie (ni el comercio ni la plataforma) puede quitárselos.
+- **El cliente decide qué hacer con ellos:** canjearlos por premios en el comercio que los emitió, regalarlos o **venderlos** a otra persona en el mercado del contrato, cobrando en AVAX.
+- **Todo queda registrado** y es verificable por cualquiera en Snowtrace.
+
+### ¿Por qué blockchain?
+
+Las reglas viven en un contrato público que nadie puede modificar después de desplegado. La garantía de que "nadie te puede quitar tus puntos" no depende de la buena voluntad de una empresa: el contrato simplemente no tiene una función para hacerlo.
+
+## Cómo funciona el contrato
+
+[`contracts/contracts/LoyaltyChain.sol`](contracts/contracts/LoyaltyChain.sol), basado en el estándar ERC-1155 de OpenZeppelin: cada comercio es un tipo de punto distinto.
+
+| Quién | Función | Qué hace |
+| --- | --- | --- |
+| Plataforma | `registerMerchant` | Suma un comercio a la red y crea su punto |
+| Plataforma | `setMerchantActive` | Suspende la emisión de puntos nuevos de un comercio (sin tocar los puntos de los clientes) |
+| Comercio | `setPurchaseRate` | Define cuántos puntos da por cada $1.000 CLP (parte en 10) |
+| Comercio | `rewardPurchase` | Registra una compra y entrega puntos |
+| Comercio | `createMission` / `completeMission` | Crea misiones y entrega sus puntos al cliente que las cumple |
+| Comercio | `createReward` / `setRewardActive` | Publica sus premios y su costo en puntos |
+| Cliente | `redeemReward` | Canjea un premio y recibe un número de comprobante |
+| Cliente | `transferPoints` | Regala o transfiere puntos |
+| Cliente | `listForSale` / `buyListing` / `cancelListing` | Mercado: los puntos quedan en custodia del contrato y se intercambian por AVAX en una sola operación |
+
+Las decisiones de diseño están en [`docs/diseno.md`](docs/diseno.md).
+
+## Estructura
+
+```text
+contracts/   Smart contract (Solidity + Hardhat 3), pruebas y despliegue
+web/         Aplicación web (Next.js + wagmi + viem)
+docs/        Decisiones de diseño
+```
+
+## Cómo correrlo localmente
+
+Requisitos: Node.js 22 o superior.
+
+### Contrato
+
+```bash
+cd contracts
+npm install
+npx hardhat test
+```
+
+Para desplegar en Fuji con una wallet de pruebas:
+
+```bash
+npx hardhat keystore set FUJI_PRIVATE_KEY
+npm run deploy:fuji
+```
+
+### Web
+
+```bash
+cd web
+npm install
+cp .env.example .env.local   # completar NEXT_PUBLIC_CONTRACT_ADDRESS
+npm run dev
+```
+
+## Limitaciones conocidas
+
+- Un comercio podría registrar compras falsas. En un sistema real se resolvería con auditoría.
+- Los puntos que se pueden vender podrían ser considerados un instrumento financiero y estar sujetos a regulación (en Chile, la CMF y la Ley Fintec).
+- Es un prototipo en testnet: los AVAX no tienen valor real.
+
+## Equipo
+
+Vicente, Emilia, Tomás y Sofía.
