@@ -5,8 +5,8 @@
 | | |
 | --- | --- |
 | Red | Avalanche Fuji C-Chain (Chain ID `43113`) |
-| Contrato | _pendiente de despliegue_ |
-| Snowtrace | _pendiente_ |
+| Contrato | [`0x852e0C188B725ecb57CdFB8405F06A4C4F079Fc4`](https://testnet.snowtrace.io/address/0x852e0C188B725ecb57CdFB8405F06A4C4F079Fc4) (código verificado) |
+| Despliegue | [transacción en Snowtrace](https://testnet.snowtrace.io/tx/0x6266e214b7014e55abbf443e608e6b92d8623a7ddd3498ea166ae3c7e9bafa6d) |
 | Demo | _pendiente_ |
 | Video | _pendiente_ |
 

@@ -19,6 +19,23 @@ export default defineConfig({
       },
     },
   },
+  // Snowtrace (testnet) verifica contratos con la API de Routescan.
+  // La API key "verifyContract" es pública: Routescan no exige una propia.
+  chainDescriptors: {
+    43113: {
+      name: "Avalanche Fuji",
+      blockExplorers: {
+        etherscan: {
+          name: "Snowtrace",
+          url: "https://testnet.snowtrace.io",
+          apiUrl: "https://api.routescan.io/v2/network/testnet/evm/43113/etherscan",
+        },
+      },
+    },
+  },
+  verify: {
+    etherscan: { apiKey: "verifyContract" },
+  },
   networks: {
     // Red de pruebas de Avalanche (Fuji C-Chain). Mainnet sería 43114: NO usar.
     fuji: {
