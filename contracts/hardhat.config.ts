@@ -1,0 +1,34 @@
+import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
+import { configVariable, defineConfig } from "hardhat/config";
+
+export default defineConfig({
+  plugins: [hardhatToolboxViemPlugin],
+  solidity: {
+    profiles: {
+      default: {
+        version: "0.8.39",
+        // "cancun" es una versión de la EVM que Avalanche C-Chain soporta.
+        settings: { evmVersion: "cancun" },
+      },
+      production: {
+        version: "0.8.39",
+        settings: {
+          evmVersion: "cancun",
+          optimizer: { enabled: true, runs: 200 },
+        },
+      },
+    },
+  },
+  networks: {
+    // Red de pruebas de Avalanche (Fuji C-Chain). Mainnet sería 43114: NO usar.
+    fuji: {
+      type: "http",
+      chainType: "l1",
+      chainId: 43113,
+      url: "https://api.avax-test.network/ext/bc/C/rpc",
+      // La clave privada NUNCA va escrita aquí. Se guarda cifrada con:
+      //   npx hardhat keystore set FUJI_PRIVATE_KEY
+      accounts: [configVariable("FUJI_PRIVATE_KEY")],
+    },
+  },
+});

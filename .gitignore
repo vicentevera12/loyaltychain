@@ -1,0 +1,28 @@
+# Dependencias
+node_modules/
+
+# Secretos: NUNCA subir
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+keystore*.json
+
+# Hardhat
+contracts/artifacts/
+contracts/cache/
+contracts/types/
+contracts/coverage/
+contracts/ignition/deployments/chain-31337/
+
+# Next.js / Vercel
+web/.next/
+web/out/
+web/.vercel/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Sistema
+.DS_Store
+*.log
