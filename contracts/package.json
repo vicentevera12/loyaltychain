@@ -15,6 +15,7 @@
   "scripts": {
     "compile": "hardhat build",
     "test": "hardhat test",
-    "deploy:fuji": "hardhat ignition deploy ignition/modules/LoyaltyChain.ts --network fuji --build-profile production"
+    "deploy:fuji": "hardhat ignition deploy ignition/modules/LoyaltyChain.ts --network fuji --build-profile production",
+    "export-abi": "hardhat build && node scripts/export-abi.mjs"
   }
 }
