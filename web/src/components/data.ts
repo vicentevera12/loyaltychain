@@ -87,14 +87,14 @@ export function useLoyaltyData() {
   const labelFor = useCallback(
     (who?: Address) => {
       if (!who) return "";
-      if (address && isAddressEqual(who, address)) return "Tú";
+      const you = address && isAddressEqual(who, address) ? " (tú)" : "";
       if (CONTRACT_ADDRESS && isAddressEqual(who, CONTRACT_ADDRESS)) return "Mercado (custodia)";
       const merchant = merchants.find((m) => isAddressEqual(m.wallet, who));
-      if (merchant) return merchant.name;
+      if (merchant) return merchant.name + you;
       const demo = DEMO_ACCOUNTS.find((a) => isAddressEqual(a.address, who));
-      if (demo) return demo.name;
-      if (owner && isAddressEqual(who, owner)) return "Admin";
-      return shortAddress(who);
+      if (demo) return demo.name + you;
+      if (owner && isAddressEqual(who, owner)) return "Admin" + you;
+      return shortAddress(who) + you;
     },
     [address, merchants, owner],
   );

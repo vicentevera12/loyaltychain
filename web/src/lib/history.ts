@@ -24,8 +24,10 @@ export async function fetchHistory(): Promise<HistoryEntry[]> {
   if (!CONTRACT_ADDRESS) return [];
   const url =
     `${LOGS_API}?module=logs&action=getLogs&address=${CONTRACT_ADDRESS}` +
-    `&fromBlock=${DEPLOY_BLOCK}&toBlock=latest`;
-  const response = await fetch(url);
+    `&fromBlock=${DEPLOY_BLOCK}&toBlock=latest` +
+    // La API guarda respuestas en caché: este parámetro fuerza datos frescos.
+    `&t=${Date.now()}`;
+  const response = await fetch(url, { cache: "no-store" });
   const json = (await response.json()) as { status: string; message: string; result: RawLog[] | string };
 
   if (json.status !== "1" || !Array.isArray(json.result)) {
