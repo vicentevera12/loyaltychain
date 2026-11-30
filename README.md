@@ -8,7 +8,7 @@
 | Contrato | [`0x852e0C188B725ecb57CdFB8405F06A4C4F079Fc4`](https://testnet.snowtrace.io/address/0x852e0C188B725ecb57CdFB8405F06A4C4F079Fc4) (código verificado) |
 | Despliegue | [transacción en Snowtrace](https://testnet.snowtrace.io/tx/0x6266e214b7014e55abbf443e608e6b92d8623a7ddd3498ea166ae3c7e9bafa6d) |
 | Demo | [loyaltychain-five.vercel.app](https://loyaltychain-five.vercel.app) |
-| Video | _pendiente_ |
+| Video | https://drive.google.com/file/d/181xiZxGJ4QQgpg_bJ4zTey07o3Xemxb0/view?usp=sharing  |
 
 ## El problema
 
